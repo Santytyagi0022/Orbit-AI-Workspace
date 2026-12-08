@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="local-token" content="{{ token }}">
+    <title>Orbit — AI workspace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=2">
+<body>
+    <div class="shell">
+        <aside id="sidebar">
+            <div class="brand">
+                <span class="logo">✳</span>
+                <div>
+                    orbit
+                    <span class="brand-sub">AI WORKSPACE</span>
+                </div>
+            </div>
+
+            <button id="new" class="new">＋ New conversation</button>
+
+            <div class="section-label">YOUR CONVERSATIONS</div>
+            <nav id="history"></nav>
+
+            <div class="side-footer">
+                <span class="dot"></span> Local workspace
+                <br>
+                <small>History stored on this device</small>
+            </div>
+        </aside>
+
+        <main>
+            <header>
+                <button id="toggle" class="icon" aria-label="Toggle sidebar">☰</button>
+                <div class="head-title">
+                    Workspace <span>/</span> <strong id="title">New chat</strong>
+                </div>
+                <div class="model-wrap">
+                    <span class="model-label">ACTIVE MODEL</span>
+                    <select id="model" aria-label="Select AI model"></select>
+                </div>
+            </header>
+
+            <section id="feed" aria-live="polite">
+                <div id="welcome">
+                    <span class="hero-logo">✳</span>
+                    <div class="eyebrow">THREE MODELS. ONE WORKSPACE.</div>
+                    <h1>
+                        What are we
+                        <br>
+                        exploring today?
+                    </h1>
+                    <p>
+                        Think, create and code with Gemini, Groq or Mistral.
+                        <br>
+                        Switch models anytime without losing the conversation.
+                    </p>
+
+                    <div class="suggestions">
+                        <button data-prompt="Explain how large language models work in simple terms.">
+                            <b>✦ Learn something</b>
+                            <span>Explore a new concept</span>
+                        </button>
+                        <button data-prompt="Help me brainstorm a creative Python project.">
+                            <b>⌘ Build something</b>
+                            <span>Turn an idea into code</span>
+                        </button>
+                        <button data-prompt="Help me organize a productive study session.">
+                            <b>↗ Make a plan</b>
+                            <span>Break down a big task</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="messages"></div>
+            </section>
+
+            <footer>
+                <div id="error" role="alert" hidden></div>
+                <form id="composer">
+                    <textarea
+                        id="prompt"
+                        rows="1"
+                        maxlength="30000"
+                        placeholder="Ask anything…"
+                        aria-label="Message"
+                    ></textarea>
+
+                    <div class="composer-bottom">
+                        <span id="hint">
+                            Enter to send · Shift + Enter for a new line
+                        </span>
+                        <button id="send" type="submit" aria-label="Send message">↑</button>
+                    </div>
+                </form>
+
+                <div class="disclaimer">
+                    AI can make mistakes. Verify important information.
+                    Chats are sent to the selected provider.
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
